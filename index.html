@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVACORE AI | Digital Innovation</title>
+
+    <meta name="description" content="NOVACORE AI explores web development, digital solutions, and technology-driven ideas.">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        :root {
+            --background: #080b12;
+            --surface: #101622;
+            --surface-light: #151e2d;
+            --text: #f4f7ff;
+            --muted: #9ba8ba;
+            --accent: #62a5ff;
+            --accent-two: #8b7cff;
+            --border: rgba(255,255,255,0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8,11,18,0.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .menu-button {
+            display: none;
+            background: none;
+            color: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            opacity: 0.12;
+            filter: blur(140px);
+            border-radius: 50%;
+            top: 30px;
+            right: -120px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 780px;
+            position: relative;
+            z-index: 1;
+            padding: 100px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            border: 1px solid rgba(98,165,255,0.35);
+            background: rgba(98,165,255,0.08);
+            color: #91bdff;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.2;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7vw, 76px);
+            letter-spacing: -3px;
+            margin-bottom: 24px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #69b5ff, #a18bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--muted);
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .button-primary {
+            background: var(--accent);
+            color: #07111f;
+        }
+
+        .button-primary:hover {
+            background: #8bc3ff;
+            transform: translateY(-3px);
+        }
+
+        .button-secondary {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .button-secondary:hover {
+            background: var(--surface-light);
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 100px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 45px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 16px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(32px, 5vw, 45px);
+            letter-spacing: -1.5px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 35px;
+            align-items: stretch;
+        }
+
+        .about-text, .about-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .about-card {
+            background: linear-gradient(145deg, #15243b, #101622);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-card h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: var(--muted);
+        }
+
+        /* SERVICES */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: rgba(98,165,255,0.5);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(98,165,255,0.12);
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* PROJECTS */
+
+        .projects {
+            background: #0b101a;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--surface);
+        }
+
+        .project-visual {
+            min-height: 330px;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(98,165,255,0.25), transparent 50%),
+                linear-gradient(135deg, #172944, #111725);
+            display: grid;
+            place-items: center;
+            padding: 30px;
+        }
+
+        .mockup {
+            width: 100%;
+            max-width: 350px;
+            background: #f7f5ef;
+            color: #302b25;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: rotate(-3deg);
+        }
+
+        .mockup-top {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .mockup-image {
+            background: linear-gradient(135deg, #b98b61, #4c3024);
+            height: 115px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .mockup-line {
+            height: 8px;
+            width: 75%;
+            background: #ded8cf;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+
+        .project-info {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-label {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .project-info h3 {
+            font-size: 30px;
+            margin-bottom: 16px;
+        }
+
+        .project-info p {
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            font-size: 12px;
+            color: #b7d4ff;
+            background: rgba(98,165,255,0.1);
+            padding: 6px 11px;
+            border-radius: 5px;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            text-align: center;
+            background: linear-gradient(135deg, #142440, #17172b);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 65px 25px;
+        }
+
+        .contact-box h2 {
+            font-size: clamp(30px, 5vw, 43px);
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            max-width: 530px;
+            margin: 0 auto 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 760px) {
+            .menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background: #0d121d;
+                border-bottom: 1px solid var(--border);
+                padding: 25px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 570px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+
+            .about-grid,
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-info {
+                padding: 28px;
+            }
+
+            .project-visual {
+                min-height: 260px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-content">
+
+            <a href="#home" class="logo">
+                NOVACORE<span> AI</span>
+            </a>
+
+            <button class="menu-button" id="menuButton"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+
+                <div class="hero-content reveal">
+
+                    <span class="eyebrow">
+                        Independent Digital Project Studio
+                    </span>
+
+                    <h1>
+                        Building ideas into
+                        <span class="gradient-text">digital reality.</span>
+                    </h1>
+
+                    <p>
+                        NOVACORE AI is a growing technology venture
+                        exploring web development, digital experiences,
+                        and practical technology-driven solutions.
+                    </p>
+
+                    <div class="buttons">
+                        <a href="#projects" class="button button-primary">
+                            Explore Projects →
+                        </a>
+
+                        <a href="#about" class="button button-secondary">
+                            Discover NOVACORE
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="eyebrow">Who We Are</span>
+                    <h2>Technology starts with an idea.</h2>
+                    <p>
+                        Every useful digital product begins with a problem,
+                        a concept, and the willingness to build something.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-text reveal">
+                        <p>
+                            NOVACORE AI is an emerging independent
+                            technology venture focused on learning,
+                            building, and exploring digital innovation.
+                        </p>
+
+                        <p>
+                            Our current work includes website development
+                            and small digital projects designed to turn
+                            ideas into working experiences.
+                        </p>
+
+                        <p>
+                            We believe in improving through practice,
+                            experimentation, and continuous learning.
+                        </p>
+                    </div>
+
+                    <div class="about-card reveal">
+                        <h3>Our Direction</h3>
+                        <p>
+                            To develop useful digital experiences,
+                            strengthen technical skills, and gradually
+                            build solutions that can help individuals
+                            and businesses.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="eyebrow">What We Explore</span>
+                    <h2>Our areas of focus.</h2>
+                    <p>
+                        These are the areas NOVACORE AI is currently
+                        developing and exploring.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <article class="service-card reveal">
+                        <div class="service-icon">⌘</div>
+                        <h3>Web Development</h3>
+                        <p>
+                            Creating responsive websites using
+                            HTML, CSS, and JavaScript.
+                        </p>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-icon">✦</div>
+                        <h3>Digital Experiences</h3>
+                        <p>
+                            Exploring user-friendly layouts,
+                            interactive features, and useful
+                            online experiences.
+                        </p>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-icon">◎</div>
+                        <h3>AI Exploration</h3>
+                        <p>
+                            Learning about artificial intelligence
+                            and its potential applications in
+                            everyday digital tools.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="projects" id="projects">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="eyebrow">Our Work</span>
+                    <h2>Projects in progress.</h2>
+                    <p>
+                        A look at the projects being developed
+                        as part of the NOVACORE AI journey.
+                    </p>
+                </div>
+
+                <article class="project-card reveal">
+
+                    <div class="project-visual">
+                        <div class="mockup">
+
+                            <div class="mockup-top">
+                                ☕ Brew Haven
+                            </div>
+
+                            <div class="mockup-image"></div>
+
+                            <strong>Good coffee. Good moments.</strong>
+
+                            <div class="mockup-line"></div>
+                            <div class="mockup-line" style="width:55%"></div>
+
+                        </div>
+                    </div>
+
+                    <div class="project-info">
+
+                        <span class="project-label">
+                            Project 001 · Completed Prototype
+                        </span>
+
+                        <h3>Brew Haven</h3>
+
+                        <p>
+                            A coffee shop ordering website prototype
+                            featuring a product menu, shopping cart,
+                            order calculations, and a simulated checkout.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+
+                        <div class="buttons">
+                            <a
+                                href="https://bainovacoreaiv1-lgtm.github.io/brew-haven/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="button button-primary">
+                                Visit Live Website →
+                            </a>
+
+                            <a
+                                href="https://github.com/bainovacoreaiv1-lgtm/brew-haven"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="button button-secondary">
+                                View Source Code
+                            </a>
+                        </div>
+
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="container">
+
+                <div class="contact-box reveal">
+
+                    <span class="eyebrow">Get in Touch</span>
+
+                    <h2>Let's build something meaningful.</h2>
+
+                    <p>
+                        Interested in following our work or discussing
+                        a future digital project? Connect with NOVACORE AI.
+                    </p>
+
+                    <a
+                        href="https://github.com/bainovacoreaiv1-lgtm"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="button button-primary">
+                        Visit Our GitHub →
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+
+            <a href="#home" class="logo">
+                NOVACORE<span> AI</span>
+            </a>
+
+            <p>
+                © <span id="year"></span> NOVACORE AI.
+                Built with curiosity and continuous learning.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile navigation
+        const menuButton = document.getElementById("menuButton");
+        const navLinks = document.getElementById("navLinks");
+
+        menuButton.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("active");
+            menuButton.setAttribute("aria-expanded", isOpen);
+            menuButton.textContent = isOpen ? "✕" : "☰";
+        });
+
+        // Close mobile menu after clicking a link
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.textContent = "☰";
+            });
+        });
+
+        // Reveal elements while scrolling
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".reveal").forEach(function(element) {
+            observer.observe(element);
+        });
+
+        // Automatic footer year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
